@@ -1,0 +1,22 @@
+# render.yaml — Render Blueprint
+# Automaticky nakonfiguruje sluzbu pri nasazeni
+services:
+  - type: web
+    name: stripe-brevo-webhook
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: STRIPE_SECRET_KEY
+        sync: false  # Musis zadat rucne v Render dashboardu
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_TEMPLATE_ID
+        value: "1"
+      - key: SENDER_EMAIL
+        value: "info@nexlio.us"
+      - key: SENDER_NAME
+        value: "Nexlio"
